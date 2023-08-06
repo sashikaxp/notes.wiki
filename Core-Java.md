@@ -1,5 +1,5 @@
-## Resource cleaning - Java 7 and above
-### try-with-resources
+# Resource cleaning - Java 7 and above
+## try-with-resources
 
 ```Java
        static String readFirstLineFromFile(String path) throws IOException {
@@ -12,7 +12,7 @@
 
 For our own implementations involving i/o etc we can implement Closable interface and do the resource cleaning there, so that implementation can be used in `try-with-resources`
 
-### Closable interface
+## Closable interface
 
 ```Java
 class Demo implements Closeable {
@@ -34,7 +34,7 @@ try (Demo d = new Demo(); Demo1 d1 = new Demo1()) {
 }
 ```
 
-### Java 9 Cleaner class - in place of `finalize()`
+## Java 9 Cleaner class - in place of `finalize()`
 
 * The most efficient use is to explicitly invoke the [clean](https://docs.oracle.com/javase/9/docs/api/java/lang/ref/Cleaner.Cleanable.html#clean--) method when the object is closed or no longer needed
 * Note that the cleaning action must not refer to the object being registered. If so, the object will not become phantom reachable and the cleaning action will not be invoked automatically
@@ -71,3 +71,19 @@ try (Demo d = new Demo(); Demo1 d1 = new Demo1()) {
 ```
 
 [Example](https://github.com/lokeshgupta1981/Core-Java/tree/master/src/main/java/com/howtodoinjava/cleaner)
+
+# Collection framework
+
+Collection framework has two inerfaces
+* Collection interface `java.util.Collection`
+* Map interface `java.util.Map`
+
+## Collection interface `extends Iterable`
+* `List`
+* `Set`
+* `Queue`
+* `Dequeue` - insertion and removal of elements from both ends. It implants the properties of both `Stack` and `queue`
+
+## Map interface - Key | Value pair
+* `Map`
+* `SortedMap`
