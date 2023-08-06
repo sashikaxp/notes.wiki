@@ -33,3 +33,40 @@ try (Demo d = new Demo(); Demo1 d1 = new Demo1()) {
   System.out.println(e);
 }
 ```
+
+### Java 9 Cleaner class - in place of `finalize()`
+* The most efficient use is to explicitly invoke the [clean](https://docs.oracle.com/javase/9/docs/api/java/lang/ref/Cleaner.Cleanable.html#clean--) method when the object is closed or no longer needed
+* Note that the cleaning action must not refer to the object being registered. If so, the object will not become phantom reachable and the cleaning action will not be invoked automatically
+* The behavior of cleaners during [System.exit](https://docs.oracle.com/javase/9/docs/api/java/lang/System.html#exit-int-) is implementation specific. No guarantees are made relating to whether cleaning actions are invoked or not
+* Typically the cleaning actions should be very quick to execute and not block. If the cleaning action blocks, it may delay processing other cleaning actions registered to the same cleaner. All cleaning actions registered to a cleaner should be mutually compatible
+```Java
+    public class CleaningExample implements AutoCloseable {
+        // A cleaner, preferably one shared within a library
+        private static final Cleaner cleaner = <cleaner>;
+
+        static class State implements Runnable {
+
+            State(...) {
+                // initialize State needed for cleaning action
+            }
+
+            public void run() {
+                // cleanup action accessing State, executed at most once
+            }
+        }
+
+        private final State;
+        private final Cleaner.Cleanable cleanable
+
+        public CleaningExample() {
+            this.state = new State(...);
+            this.cleanable = cleaner.register(this, state);
+        }
+
+        public void close() {
+            cleanable.clean();
+        }
+    }
+```
+
+[Example](https://github.com/lokeshgupta1981/Core-Java/tree/master/src/main/java/com/howtodoinjava/cleaner)
