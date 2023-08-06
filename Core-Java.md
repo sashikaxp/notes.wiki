@@ -35,6 +35,7 @@ try (Demo d = new Demo(); Demo1 d1 = new Demo1()) {
 ```
 
 ### Java 9 Cleaner class - in place of `finalize()`
+
 * The most efficient use is to explicitly invoke the [clean](https://docs.oracle.com/javase/9/docs/api/java/lang/ref/Cleaner.Cleanable.html#clean--) method when the object is closed or no longer needed
 * Note that the cleaning action must not refer to the object being registered. If so, the object will not become phantom reachable and the cleaning action will not be invoked automatically
 * The behavior of cleaners during [System.exit](https://docs.oracle.com/javase/9/docs/api/java/lang/System.html#exit-int-) is implementation specific. No guarantees are made relating to whether cleaning actions are invoked or not
