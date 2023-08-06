@@ -84,6 +84,34 @@ Collection framework has two inerfaces
 * `Queue`
 * `Dequeue` - insertion and removal of elements from both ends. It implants the properties of both `Stack` and `queue`
 
+### List
+
+| ArrayList | LinkedList |
+|-----------|------------|
+| Backed by dynamic array | Backed by doubly linked list |
+| Not efficient for manipulation of data | Efficient for add/update/remove |
+| Provides random access to elements | No random access to elements |
+| Consume less memory | Take more memory to store objects as well as addresses |
+
+| List | Set |
+|----|----|
+| Allow duplicates | Does not allow duplicates |
+| Ordered collection | Unordered collection |
+| Based on single legacy class Vector | Does not have legacy class |
+| Allow any number of `null` values | Allows only one null element |
+
+### Set
+
+| HashSet | TreeSet |
+|-----|------|
+| No order | Maintains ascending order |
+| Backed by HashTable (HashMap) | Backed by Tree structure (TreeMap) |
+|
+
 ## Map interface - Key | Value pair
 * `Map`
 * `SortedMap`
+
+
+
+
