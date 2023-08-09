@@ -122,6 +122,12 @@ Collection framework has two inerfaces
 * `Map`
 * `SortedMap`
 
+### Map
+* `HashMap`
+* `ConcurrentHashMap`
+* `TreeMap` - A Red-Black tree based [NavigableMap](https://docs.oracle.com/javase/8/docs/api/java/util/NavigableMap.html) implementation. The map is sorted according to the [natural ordering](https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html) of its keys, or by a [Comparator](https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html)
+* `WeakHashMap` - Map interface, with weak keys. An entry in a WeakHashMap will automatically be removed when its key is no longer in ordinary use
+
 
 
 
