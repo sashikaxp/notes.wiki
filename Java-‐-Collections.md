@@ -56,3 +56,12 @@ Collection framework has two inerfaces
 * `ConcurrentHashMap`
 * `TreeMap` - A Red-Black tree based [NavigableMap](https://docs.oracle.com/javase/8/docs/api/java/util/NavigableMap.html) implementation. The map is sorted according to the [natural ordering](https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html) of its keys, or by a [Comparator](https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html)
 * `WeakHashMap` - Map interface, with weak keys. An entry in a WeakHashMap will automatically be removed when its key is no longer in ordinary use
+
+## Best Practices
+
+* Always use interface type when declaring collection variable
+* Use `isEmpty()` instead of `size()` when checking for emptiness
+* Always return `empty` collections rather than `null`
+* Prefer to use `Iterator` or `for-each` instead of traditional `for` loop. For-each is fail-fast
+* When possible make sure to mention the capacity of the collection at the declaration time
+* 
