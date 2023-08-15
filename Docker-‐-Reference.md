@@ -47,6 +47,8 @@ use `-p or --publish`
 * List all containers `docker ps -a`
 * Print logs of the container `docker logs <container_id>` or `docker logs <container_name>`
 * Stop container ` docker stop <container_id>` or `docker stop <container_name>`
+* Remove container `docker rm <container_id>`
+* Remove image `docker rmi <image_id>`
 
 ## 🏗️Build image
 * `docker build --tag my-node-app:1.0.0 <location of the docker file>`
