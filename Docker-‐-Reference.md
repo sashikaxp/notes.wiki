@@ -52,7 +52,7 @@ use `-p or --publish`
 * `docker build --tag my-node-app:1.0.0 <location of the docker file>`
 ## Terminal in container
 ```D
-docker exec -it /bin/bash
+docker exec -it <container_id> /bin/bash
 ```
   
 
