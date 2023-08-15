@@ -7,7 +7,15 @@
 * Run a previously created container `docker start <container_id>` or `docker start <container_name>`
 * Run container with a specific name `docker run --name my-web-app nginx: 1.23`
 * Run container in terminal background `docker run -d nginx:1.23` or `docker run --detach nginx:1.23`
-* Run container with port binding ` docker run -d --p host_port:container_port nginx:1.23` use `-p or --publish`
+* Run container with port binding ` docker run -d -p host_port:container_port nginx:1.23` use `-p or --publish`
+* Run container with environment variables
+```D
+   docker run -d -p 27017:27017 \
+       -e MONGO_INITDB_ROOT_USERNAME=admin \
+       -e MONGO_INITDB_ROOT_PASSWORD=password \
+       --net my-app-network \
+       mongo:latest
+```
 
 ## 📃List, Logs and stopping containers
 * List running containers `docker ps`
