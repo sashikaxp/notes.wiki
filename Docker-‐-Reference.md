@@ -42,7 +42,7 @@ use `-p or --publish`
        mongo:latest
 ```
 
-## 📃List, Logs and stopping containers
+## 📃List, Logs and stopping, removing containers
 * List running containers `docker ps`
 * List all containers `docker ps -a`
 * Print logs of the container `docker logs <container_id>` or `docker logs <container_name>`
